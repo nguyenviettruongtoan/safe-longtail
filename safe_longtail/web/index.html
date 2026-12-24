@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sách ít người biết, hợp gu của bạn</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Sách ít người biết, hợp gu của bạn</h1>
+  <p>Chọn vài cuốn bạn thích. Hệ thống đưa thêm sách ít phổ biến vào danh sách, trong giới hạn giảm chất lượng đã kiểm định.</p>
+  <nav><button data-view="try" aria-selected="true">Thử gợi ý</button><button data-view="study" aria-selected="false">Kết quả nghiên cứu</button></nav>
+</header>
+<main id="try">
+  <section class="panel">
+    <label for="search">Tìm sách bạn thích</label>
+    <input id="search" placeholder="Ví dụ: Murakami, Pride and Prejudice" autocomplete="off">
+    <ul id="found"></ul>
+    <div id="picked" aria-live="polite"></div>
+    <fieldset><legend>Mức giảm NDCG@10 tối đa</legend><div id="limits"></div></fieldset>
+    <p id="note" role="status"></p>
+  </section>
+  <section id="lists"></section>
+</main>
+<main id="study" hidden>
+  <section class="cards" id="cards"></section>
+  <section class="charts">
+    <figure><h2>Đẩy sách ít phổ biến thì ai chịu thiệt?</h2><div id="loss"></div><figcaption>Mức giảm NDCG@10 theo từng nhóm người đọc. Dưới 0 là tốt hơn danh sách gốc.</figcaption></figure>
+    <figure><h2>Tần suất có nhóm bị giảm quá giới hạn 0,01</h2><div id="violation"></div><figcaption>1.000 lần lấy mẫu, mỗi lần dùng 3.000 người để chọn mức đẩy.</figcaption></figure>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
